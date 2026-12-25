@@ -5,6 +5,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - name: Dosyalari yerine koy
+        run: |
+          mkdir -p src/main/java/com/videomax
+          koy() {
+            [ -f "$2" ] && return
+            f=$(find . -iname "$1" -not -path './.git/*' | head -n1)
+            if [ -z "$f" ]; then echo "EKSIK DOSYA: $1"; exit 1; fi
+            cp "$f" "$2"
+          }
+          koy settings.gradle settings.gradle
+          koy build.gradle build.gradle
+          koy AndroidManifest.xml src/main/AndroidManifest.xml
+          koy MainActivity.java src/main/java/com/videomax/MainActivity.java
+          koy Net.java src/main/java/com/videomax/Net.java
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
