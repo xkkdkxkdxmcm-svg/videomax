@@ -17,4 +17,3 @@ jobs:
         with:
           name: videomax-apk
           path: build/outputs/apk/debug/*.apk
-          
